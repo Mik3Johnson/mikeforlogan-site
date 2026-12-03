@@ -11,7 +11,7 @@
       "outcome": "Passed 5–0",
       "stance": "I voted yes. A developer could call ground-floor units month-to-month \"motel\" rooms and build apartments above them. That got around both the density limits and the rule that commercial zones keep a commercial ground floor. The council agreed to close the gap while the bigger commercial zoning update moves forward.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2026November03.pdf",
-      "published": false,
+      "published": true,
       "review_note": "The minutes credit this reasoning to the council as a whole, not to you by name. Add your own reason if you want."
     },
     {
@@ -23,7 +23,7 @@
       "outcome": "Workshop, no vote yet",
       "stance": "The update adds a small-lot zone for starter homes on 4,000-square-foot lots and a high-density option for places like the 400 North corridor. The council sent one piece back to the Planning Commission: whether duplexes should be allowed on larger lots in established neighborhoods. It returns in about 6–8 weeks.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2026November03.pdf",
-      "published": false,
+      "published": true,
       "review_note": "No stance from you is recorded. Add your view on starter lots and duplex infill, or publish it as a status update."
     },
     {
@@ -35,7 +35,7 @@
       "outcome": "Passed 4–0",
       "stance": "I voted yes. The Electric Fund pays $10 million for the existing Public Works building. That is below the preliminary appraisal gap of about $11 million, which protects electric ratepayers. Another $750,000 pre-builds the wiring and infrastructure so solar can be installed on the new Public Works campus later.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2026October20.pdf",
-      "published": false,
+      "published": true,
       "review_note": "The ratepayer framing comes from the Finance Director's presentation, not your comments. Check that it matches your view."
     },
     {
@@ -47,7 +47,7 @@
       "outcome": "Passed 3–0",
       "stance": "A 2026 state law (HB 41) required cities to adopt the 2024 Wildland-Urban Interface Code and the state's wildfire risk map. New construction in mapped higher-risk areas follows added fire-safety standards.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2026October20.pdf",
-      "published": false,
+      "published": true,
       "review_note": "Required by state law. You could leave it off, or keep it to show the full record."
     },
     {
@@ -59,7 +59,7 @@
       "outcome": "Public comment, no vote",
       "stance": "Residents asked whether the city's plan to give back 33 feet of unused right-of-way is guaranteed. I explained that today's council can't bind a future council, so the land can only be returned by a formal council vote. Staff will look at whether that vote can happen before construction ends.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2026October20.pdf",
-      "published": false,
+      "published": true,
       "review_note": "This is a sensitive issue for those neighbors. Confirm you want it public and that it matches where you stand now."
     },
     {
@@ -71,7 +71,7 @@
       "outcome": "Rezone denied 3–1",
       "stance": "City staff recommended denial because the new Future Land Use Plan keeps this site near 1200 West 200 South commercial. I talked with neighbors myself. Those across the street wanted housing; those a block or two away wanted commercial, and most just wanted the empty field cleaned up. With the citywide zoning update underway, I wanted to see where it lands before approving a rezone this large.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2026October6.pdf",
-      "published": false,
+      "published": true,
       "review_note": "This is a \"no\" on 100 for-sale townhomes, which an opponent could call anti-housing. I'd keep it, with the reasoning in your own words."
     },
     {
@@ -83,7 +83,7 @@
       "outcome": "Passed 4–0",
       "stance": "I voted yes on the plan that maps future sewer needs and guides rate and impact fee studies.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2026October6.pdf",
-      "published": false,
+      "published": true,
       "review_note": ""
     },
     {
@@ -95,7 +95,7 @@
       "outcome": "Passed 5–0",
       "stance": "I voted yes. The 0.17-acre lot just south of Riverwoods was empty, and the rezone from NR-6 to Community Commercial lets the owner build a small duplex.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2026September15.pdf",
-      "published": false,
+      "published": true,
       "review_note": ""
     },
     {
@@ -107,7 +107,7 @@
       "outcome": "Passed 4–0 (as amended)",
       "stance": "I voted yes. Most electric rates changed by fractions of a cent. We pushed the effective date back to October 1 so every resident would get notice before the change hit their bill.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2026August18.pdf",
-      "published": false,
+      "published": true,
       "review_note": ""
     },
     {
@@ -119,7 +119,7 @@
       "outcome": "Passed 3–1",
       "stance": "I voted no on cutting the annual non-resident fee from $163 to $125 plus a $10 transaction fee. I believe non-residents shouldn't pay less than what a typical Logan household pays toward the library. The real cost to serve is higher still, because not every Logan home has a card; staff estimated about $280 a year for each household that uses the library.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2026August18.pdf",
-      "published": false,
+      "published": true,
       "review_note": "The minutes have the Finance Director calling $125 the average household contribution and $163 an older formula. Confirm which figure you mean before publishing."
     },
     {
@@ -131,7 +131,7 @@
       "outcome": "Passed 4–0 (as amended)",
       "stance": "I supported larger lot-line setbacks so homes sit farther from wetlands without restricting land use, and keeping a 50-foot setback for commercial and larger buildings. The final version also raised the setback along collector and arterial roads from 35 to 50 feet.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2026August18.pdf",
-      "published": false,
+      "published": true,
       "review_note": "Your comments are from the Aug. 4 discussion."
     },
     {
@@ -143,7 +143,7 @@
       "outcome": "Denied 4–0",
       "stance": "I asked whether wetlands had been delineated, about traffic on 600 South, and whether the developer could build under the existing zoning anyway. The council voted to deny the planned development overlay.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2026August18.pdf",
-      "published": false,
+      "published": true,
       "review_note": ""
     },
     {
@@ -155,7 +155,7 @@
       "outcome": "Passed 5–0",
       "stance": "I brought my own property tax bill to compare with residents' numbers and answered each question raised at the hearing, including street lighting costs, the police fleet and grants for the fire station. The county's fire levy went down and the city's went up by about the same amount.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2026August11%20Truth%20in%20Taxation%20Meeting.pdf",
-      "published": false,
+      "published": true,
       "review_note": "Reasoning is partly from your Record page."
     },
     {
@@ -167,7 +167,7 @@
       "outcome": "Passed 5–0",
       "stance": "I voted yes on the final budget of $222,136,462.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2026August11%20Truth%20in%20Taxation%20Meeting.pdf",
-      "published": false,
+      "published": true,
       "review_note": ""
     },
     {
@@ -179,7 +179,7 @@
       "outcome": "Passed 4–1",
       "stance": "I voted yes. The small lot across from the temple is surrounded mostly by Town Center zoning.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2026August04.pdf",
-      "published": false,
+      "published": true,
       "review_note": "Same property as Ordinance 25-15 (Sept. 2025). The owner went through the process twice."
     },
     {
@@ -191,7 +191,7 @@
       "outcome": "Passed 5–0",
       "stance": "After the city withdrew from the Airport Authority in 2025, staff found that FAA grant eligibility required Logan to stay a participating member. I voted yes on the fix.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2026August04.pdf",
-      "published": false,
+      "published": true,
       "review_note": ""
     },
     {
@@ -203,7 +203,7 @@
       "outcome": "Passed 4–0",
       "stance": "I voted yes. The owner plans to keep an owner-occupied home, add an accessory apartment and convert the garage, for three units total.",
       "source": "https://www.loganutah.gov/departments/admin/council/Draft%20Minutes%2026July21.pdf",
-      "published": false,
+      "published": true,
       "review_note": ""
     },
     {
@@ -215,7 +215,7 @@
       "outcome": "Passed 4–0",
       "stance": "I voted yes on the rezone at 185 East Cache Valley Boulevard, tied to a proposed 21-and-older bar in the former Greek Streak space.",
       "source": "https://www.loganutah.gov/departments/admin/council/Draft%20Minutes%2026July21.pdf",
-      "published": false,
+      "published": true,
       "review_note": ""
     },
     {
@@ -227,7 +227,7 @@
       "outcome": "Passed 5–0",
       "stance": "When data center proposals started coming to Cache Valley, I scheduled a special meeting. The council passed a 180-day pause so the city could write rules before any project arrived. I then scheduled two public open houses so residents could shape those rules.",
       "source": "https://www.loganutah.gov/departments/DRAFT%20Minutes%2026June30%20Special%20Meeting%20Data%20Centers.pdf",
-      "published": false,
+      "published": true,
       "review_note": "Matches your Record page."
     },
     {
@@ -239,7 +239,7 @@
       "outcome": "Passed 5–0",
       "stance": "I voted yes on the salary schedule state law requires each year. The council raise was 5% (a 3% pay-for-performance increase and a 2% market adjustment), bringing council pay to $21,605 a year. That's in line with the raises city employees received and helps keep pace with inflation; council pay had gone about 10 years without an increase.",
       "source": "https://www.loganutah.gov/DRAFT%20Minutes%2026June16.pdf",
-      "published": false,
+      "published": true,
       "review_note": "Raise details are from the May 12, 2026 budget workshop minutes."
     },
     {
@@ -251,7 +251,7 @@
       "outcome": "Passed 5–0",
       "stance": "Cache County cut its fire levy because Logan residents were paying for county fire service they didn't receive. The council shifted about the same amount to the city rate to build Fire Station 73 and keep a police officer on the street, so the typical homeowner's total bill stayed about flat.",
       "source": "https://www.loganutah.gov/DRAFT%20Minutes%2026June16.pdf",
-      "published": false,
+      "published": true,
       "review_note": "Reasoning is from your Record page."
     },
     {
@@ -263,7 +263,7 @@
       "outcome": "Passed 5–0",
       "stance": "I voted yes on the tentative budget of $222,136,462.",
       "source": "https://www.loganutah.gov/DRAFT%20Minutes%2026June16.pdf",
-      "published": false,
+      "published": true,
       "review_note": ""
     },
     {
@@ -275,7 +275,7 @@
       "outcome": "Passed 5–0",
       "stance": "I voted yes on budget adjustments that included a $5.85 million regional grant for the 400 North and 600 West corridors and $750,000 to pre-build infrastructure for future solar on the new Public Works campus.",
       "source": "https://www.loganutah.gov/DRAFT%20Minutes%2026June16.pdf",
-      "published": false,
+      "published": true,
       "review_note": ""
     },
     {
@@ -287,7 +287,7 @@
       "outcome": "Passed 5–0",
       "stance": "I voted yes to clarify business license categories and the rules for mobile food vendors.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2026June02.pdf",
-      "published": false,
+      "published": true,
       "review_note": ""
     },
     {
@@ -299,7 +299,7 @@
       "outcome": "Passed 4–0",
       "stance": "I voted yes on budget adjustments that included $6 million in Class C road funds for the new Public Works campus.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2026May26.pdf",
-      "published": false,
+      "published": true,
       "review_note": ""
     },
     {
@@ -311,7 +311,7 @@
       "outcome": "Passed 4–0 (as amended)",
       "stance": "This is Logan's first full general plan since 2007, built over about 16 months of public engagement. I pushed to keep design requirements from driving up the cost of new homes. The plan guides where housing, jobs, parks and roads go for the next 20 years.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2026May05.pdf",
-      "published": false,
+      "published": true,
       "review_note": "Matches your Record page."
     },
     {
@@ -323,7 +323,7 @@
       "outcome": "Passed 4–0",
       "stance": "I voted yes. I asked whether $200,000 would cover most of the needed work and whether contractors rather than city crews would do it.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2026April21.pdf",
-      "published": false,
+      "published": true,
       "review_note": ""
     },
     {
@@ -335,7 +335,7 @@
       "outcome": "Passed 5–0",
       "stance": "I voted yes to return the parcel, created illegally in the 1990s, to lower-density zoning.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2026March17.pdf",
-      "published": false,
+      "published": true,
       "review_note": "Related to Ordinance 24-23 from Dec. 2024? Check before publishing both."
     },
     {
@@ -347,7 +347,7 @@
       "outcome": "Passed 5–0",
       "stance": "I voted yes after confirming staff recommended approval. I asked how UDOT's planned improvements to the Highway 89/91 \"Y\" intersection would affect the property.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2026February17.pdf",
-      "published": false,
+      "published": true,
       "review_note": ""
     },
     {
@@ -359,7 +359,7 @@
       "outcome": "Passed 5–0",
       "stance": "I voted yes to rezone the half-acre property from NR-6 to Neighborhood Center. I asked about the nearby crosswalk's flashing beacon and what other uses the zone allows.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2026January20.pdf",
-      "published": false,
+      "published": true,
       "review_note": ""
     },
     {
@@ -371,7 +371,7 @@
       "outcome": "Passed 5–0",
       "stance": "I voted yes. The property sits across from another recently rezoned lot near the fairgrounds.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2026January20.pdf",
-      "published": false,
+      "published": true,
       "review_note": ""
     },
     {
@@ -383,7 +383,7 @@
       "outcome": "Passed 4–0 (as amended)",
       "stance": "I worried that if the property ever sold, a full Commercial zone would allow high-intensity uses. I asked the owner if they'd accept Community Commercial instead, and the council approved it that way.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2025December16.pdf",
-      "published": false,
+      "published": true,
       "review_note": ""
     },
     {
@@ -395,7 +395,7 @@
       "outcome": "Passed 4–0",
       "stance": "I voted yes. I asked about apartments behind retail buildings and lighting rules near homes. The council would have preferred a hotel on the site, but that wasn't possible with Target.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2025December16.pdf",
-      "published": false,
+      "published": true,
       "review_note": "Check the Target and hotel wording before publishing."
     },
     {
@@ -407,7 +407,7 @@
       "outcome": "Passed 4–0",
       "stance": "I voted yes so Cache County can run the airport, though I had reservations about the long-term consequences.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2025December16.pdf",
-      "published": false,
+      "published": true,
       "review_note": "In August 2026 the city rejoined in a limited way to keep FAA grants (Resolution 26-25)."
     },
     {
@@ -419,7 +419,7 @@
       "outcome": "Passed 4–0",
       "stance": "I seconded the motion to put $39.3 million toward a new Public Works building, plus $10 million for the Electric Fund to buy the existing one. I asked how long it took to save the $39 million; staff said about 10 years.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2025December16.pdf",
-      "published": false,
+      "published": true,
       "review_note": ""
     },
     {
@@ -431,7 +431,7 @@
       "outcome": "Passed unanimously",
       "stance": "I voted yes after confirming there are no existing buildings in the high-risk zone and that staff was comfortable with the boundaries.",
       "source": "https://www.utah.gov/pmn/files/1365729.pdf",
-      "published": false,
+      "published": true,
       "review_note": ""
     },
     {
@@ -443,7 +443,7 @@
       "outcome": "Passed 3–1",
       "stance": "I voted no because of concerns about the density and location of bars in certain areas of Logan. The change makes at least two more bar licenses available. I asked about distance limits between bars and whether all five bar licenses in Cache County are already in the city.",
       "source": "https://www.utah.gov/pmn/files/1365729.pdf",
-      "published": false,
+      "published": true,
       "review_note": "The tally says 3–1, but the roll call lists you as \"Abstain.\" You may want to ask the City Recorder to correct the minutes, since this entry links to them."
     },
     {
@@ -455,7 +455,7 @@
       "outcome": "Passed 3–1",
       "stance": "I voted yes. These projects are unique because they sit on lots already surrounded by homes. I asked why cul-de-sacs were being removed, since they let emergency vehicles turn around.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2025November18.pdf",
-      "published": false,
+      "published": true,
       "review_note": ""
     },
     {
@@ -467,7 +467,7 @@
       "outcome": "Passed 5–0",
       "stance": "I seconded this one-time $131,000 to train new dispatchers after a period of high turnover.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2025November4.pdf",
-      "published": false,
+      "published": true,
       "review_note": ""
     },
     {
@@ -479,7 +479,7 @@
       "outcome": "Passed 4–1",
       "stance": "I made the final motion. The setbacks now apply along any river, stream or man-made waterway in Logan that the State of Utah regulates through its stream alteration permits, and they apply to every home, not just other structures. Any river frontage annexed into Logan in the future keeps a 100-foot buffer. The wetland standards were pulled out to revisit in six months.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2025October21.pdf",
-      "published": false,
+      "published": true,
       "review_note": "The state-regulated waterways language is from your motion in the minutes."
     },
     {
@@ -491,7 +491,7 @@
       "outcome": "Passed unanimously",
       "stance": "I made the motion approving a solar power purchase agreement through UAMPS.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2025October21.pdf",
-      "published": false,
+      "published": true,
       "review_note": ""
     },
     {
@@ -503,7 +503,7 @@
       "outcome": "Passed unanimously",
       "stance": "I voted yes. Short-term rentals became a permitted use instead of a conditional one, minor subdivisions grew from 3 to 10 lots, permits now last 24 months instead of 12, and beekeeping rules now match state code.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2025October21.pdf",
-      "published": false,
+      "published": true,
       "review_note": ""
     },
     {
@@ -515,7 +515,7 @@
       "outcome": "Passed 3–2",
       "stance": "I voted for Recommendation One. I had reservations about adding restrictions to more homes in the current economy, but I supported option one because it's an administrative change.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2025October21.pdf",
-      "published": false,
+      "published": true,
       "review_note": "Check what Recommendation One covered. I didn't find it spelled out in the minutes."
     },
     {
@@ -527,7 +527,7 @@
       "outcome": "Passed 5–0 (Building F approved; B and E denied)",
       "stance": "I seconded the motion. I asked how many apartment units would be cut and about parking. I said the revised plan felt like a big-box commercial lot, and I missed the unique parts of the project the developer had removed.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2025October21.pdf",
-      "published": false,
+      "published": true,
       "review_note": "The minutes say you called it \"just like a mall\"; this uses your wording instead."
     },
     {
@@ -539,7 +539,7 @@
       "outcome": "Passed 4–0 (as amended)",
       "stance": "I made the motion that required the developer to build a 10-foot concrete multi-use trail, about 3,800 feet long, from the new Trapper Park pedestrian bridge, with a connection to Willow Lakes Drive. The trail has to be finished on a set schedule rather than left for a later phase.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20MINUTES%2025October7.pdf",
-      "published": false,
+      "published": true,
       "review_note": "Matches the Willow Lakes trail item on your Record page."
     },
     {
@@ -551,7 +551,7 @@
       "outcome": "Passed 3–1",
       "stance": "I voted no on continuing the riparian and wetland setback changes to the next meeting without a public hearing. Residents deserved another chance to weigh in.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20MINUTES%2025October7.pdf",
-      "published": false,
+      "published": true,
       "review_note": "Matches your Record page."
     },
     {
@@ -563,7 +563,7 @@
       "outcome": "Denied 5–0",
       "stance": "I seconded the motion to deny. Many of the public comments asked the council to follow the Woodruff Neighborhood Plan, and the area mixes one-acre lots with much smaller ones.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2025September16.pdf",
-      "published": false,
+      "published": true,
       "review_note": ""
     },
     {
@@ -575,7 +575,7 @@
       "outcome": "Passed 4–1",
       "stance": "I voted yes, though I shared reservations about the rezone.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2025September16.pdf",
-      "published": false,
+      "published": true,
       "review_note": "This same property came back as Ordinance 26-13 in August 2026. Add context or drop one of them."
     },
     {
@@ -587,7 +587,7 @@
       "outcome": "Passed 5–0",
       "stance": "I made the motion to update the city's lighting incentive program, which helps residents and businesses cut electricity use.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2025September16.pdf",
-      "published": false,
+      "published": true,
       "review_note": ""
     },
     {
@@ -599,7 +599,7 @@
       "outcome": "Passed 5–0",
       "stance": "I voted yes to use Redevelopment Agency reserves, along with Public Works money, for a new signal at 1250 North 200 East.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2025September16.pdf",
-      "published": false,
+      "published": true,
       "review_note": ""
     },
     {
@@ -611,7 +611,7 @@
       "outcome": "Passed 5–0",
       "stance": "I made the motion. A 2023 state law required cities to adopt this by 2025. It bans camping on public land where camping isn't allowed. Without it, state homelessness funding that CAPSA and BRAG use in our area would have been lost.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2025September2.pdf",
-      "published": false,
+      "published": true,
       "review_note": "Sensitive topic. Reword if you'd frame it differently."
     },
     {
@@ -623,7 +623,7 @@
       "outcome": "Passed 3–1",
       "stance": "I voted no. The package raised electric rates about 2.77%, roughly $2.48 on the average bill, and raised the returned-payment (NSF) fee from $20 to $45. I had reservations about the NSF fee increase hurting people who are already struggling to pay their utility bills.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2025August5.pdf",
-      "published": false,
+      "published": true,
       "review_note": "Your recorded concern was the NSF fee. Confirm that was the reason for your no."
     },
     {
@@ -635,7 +635,7 @@
       "outcome": "Passed unanimously",
       "stance": "I voted yes. This included $275,000 toward the Main Street pedestrian and bike underpass, disc golf and picnic improvements, a new aquatic center boiler, and $150,000 set aside for possible Canyon Road Trail litigation.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2025August5.pdf",
-      "published": false,
+      "published": true,
       "review_note": "Mentions Canyon Road litigation. Keep or trim as you like."
     },
     {
@@ -647,7 +647,7 @@
       "outcome": "Passed unanimously",
       "stance": "I seconded the motion approving the library's fee schedule.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2025July15.pdf",
-      "published": false,
+      "published": true,
       "review_note": "Routine. You could leave it off."
     },
     {
@@ -659,7 +659,7 @@
       "outcome": "Passed unanimously",
       "stance": "I made the motion on the tentative rate of 0.000922. I asked why the increase came to $7.69 a year for the average resident, about $518,000 in total; staff said Cache County calculates the average.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2025June17.pdf",
-      "published": false,
+      "published": true,
       "review_note": "Tentative vote only. The final 2025 rate vote isn't in the minutes I have. The minutes label this motion \"25-26\"; the item is 25-27."
     },
     {
@@ -671,7 +671,7 @@
       "outcome": "Passed unanimously",
       "stance": "I voted yes on the tentative budget of $218,796,527.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2025June17.pdf",
-      "published": false,
+      "published": true,
       "review_note": ""
     },
     {
@@ -683,7 +683,7 @@
       "outcome": "Passed unanimously",
       "stance": "I made the motion on the salary schedule state law requires each year, after confirming a correction had been made.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2025June17.pdf",
-      "published": false,
+      "published": true,
       "review_note": ""
     },
     {
@@ -695,7 +695,7 @@
       "outcome": "Passed unanimously (as amended)",
       "stance": "I seconded the amendment adding $5,000 to the federal block grant plan, for a total of $6,616 toward a warming center feasibility study. I also raised concerns about setting a precedent of moving money out of a set budget.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2025May20.pdf",
-      "published": false,
+      "published": true,
       "review_note": ""
     },
     {
@@ -707,7 +707,7 @@
       "outcome": "Passed unanimously",
       "stance": "I seconded the motion. The Transit District owns the 4.47-acre property and requested the rezone.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2025May20.pdf",
-      "published": false,
+      "published": true,
       "review_note": ""
     },
     {
@@ -719,7 +719,7 @@
       "outcome": "Passed unanimously",
       "stance": "I voted yes on the long-range plan for the Wilson Neighborhood.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2025May20.pdf",
-      "published": false,
+      "published": true,
       "review_note": ""
     },
     {
@@ -731,7 +731,7 @@
       "outcome": "Passed unanimously",
       "stance": "I voted yes to rezone about 1.36 acres at 310 West 1400 North from MR-20 to MR-12, as staff and the Planning Commission recommended.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20MINUTES%2025May6.pdf",
-      "published": false,
+      "published": true,
       "review_note": ""
     },
     {
@@ -743,7 +743,7 @@
       "outcome": "Passed unanimously",
       "stance": "I made the motion to approve the fire chief's fireworks closure areas for the season.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20MINUTES%2025May6.pdf",
-      "published": false,
+      "published": true,
       "review_note": "Routine. You could leave it off."
     },
     {
@@ -755,7 +755,7 @@
       "outcome": "Passed unanimously",
       "stance": "I voted yes. I asked whether fire-flow projects were folded into other projects' costs or budgeted on their own.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2025April15.pdf",
-      "published": false,
+      "published": true,
       "review_note": ""
     },
     {
@@ -767,7 +767,7 @@
       "outcome": "Passed unanimously",
       "stance": "I seconded the motion to add a commercial node to the Gateway overlay at Park Avenue/1700 South and Highway 89/91, and to set sign rules for special events.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2025April15.pdf",
-      "published": false,
+      "published": true,
       "review_note": ""
     },
     {
@@ -779,7 +779,7 @@
       "outcome": "Passed unanimously",
       "stance": "I voted yes. The dispatch center has 20 positions, and the job requires a high level of training. The fee helps keep it staffed.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2025April1.pdf",
-      "published": false,
+      "published": true,
       "review_note": ""
     },
     {
@@ -791,7 +791,7 @@
       "outcome": "Passed unanimously",
       "stance": "After I voted to hold off in December, staff and our renewable energy board studied solar, battery storage and geothermal. That research showed nothing else viable for at least five to ten years as coal plants go offline, so I voted yes to keep Logan's power reliable and affordable. I noted Logan pays about 11–12 cents per kilowatt-hour, compared with about 31 cents in California.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2025April1.pdf",
-      "published": false,
+      "published": true,
       "review_note": "Reasoning is from your Record page. The minutes print California's rate as \"0.31 cents\"; I wrote it as 31 cents."
     },
     {
@@ -803,7 +803,7 @@
       "outcome": "Passed unanimously",
       "stance": "I made the motion to approve updated Parks and Recreation fees, including Logan River Golf Course passes, range buckets and carts. Staff said rising costs drove the increases.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2025March18.pdf",
-      "published": false,
+      "published": true,
       "review_note": ""
     },
     {
@@ -815,7 +815,7 @@
       "outcome": "Passed 4–0 (1 abstention)",
       "stance": "I voted yes to put $10 million in water reserves and up to $40 million in bonds toward the First Dam water tank and lines project, which water ratepayers fund.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2025March18.pdf",
-      "published": false,
+      "published": true,
       "review_note": ""
     },
     {
@@ -827,7 +827,7 @@
       "outcome": "Passed unanimously",
       "stance": "I voted yes on the plan that sets goals for public art projects across the city.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2025March18.pdf",
-      "published": false,
+      "published": true,
       "review_note": ""
     },
     {
@@ -839,7 +839,7 @@
       "outcome": "Passed unanimously",
       "stance": "I made the motion. The change came after a local dumpling restaurant applied to operate out of a trailer and the old rules didn't fit.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2025March18.pdf",
-      "published": false,
+      "published": true,
       "review_note": ""
     },
     {
@@ -851,7 +851,7 @@
       "outcome": "Passed unanimously",
       "stance": "I seconded the motion to update Logan's wastewater impact fees, which new construction pays toward treatment capacity.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20MINUTES%2025February18.pdf",
-      "published": false,
+      "published": true,
       "review_note": ""
     },
     {
@@ -863,7 +863,7 @@
       "outcome": "Passed unanimously",
       "stance": "At the state's request, the city raised the compliance fee to $1,000 a day per violation and added rules for repeat violators. I voted yes.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20MINUTES%2025February18.pdf",
-      "published": false,
+      "published": true,
       "review_note": "State-required. You could leave it off."
     },
     {
@@ -875,7 +875,7 @@
       "outcome": "Denied 4–1",
       "stance": "After public comments raised air quality concerns, I seconded the motion to deny. I asked whether Logan could buy power on the open market instead, whether the contract would leave room for only about 30% renewables, and whether similar projects would come along in the next ten years.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2025January7.pdf",
-      "published": false,
+      "published": true,
       "review_note": "Pairs with your April 2025 yes vote, after the alternatives were studied."
     },
     {
@@ -887,7 +887,7 @@
       "outcome": "Passed unanimously",
       "stance": "I made the motion on this required first step toward issuing bonds for the water project. I asked how much the city would pay in total if it borrowed $60 million and made only minimum payments; the figure discussed was about $117 million.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2025January7.pdf",
-      "published": false,
+      "published": true,
       "review_note": "Double-check the $117 million figure against your memory of the discussion."
     },
     {
@@ -899,7 +899,7 @@
       "outcome": "Passed unanimously",
       "stance": "I seconded this. Vacating the leftover right-of-way from the 100 West widening created the land for River Crossing, eight income-qualified townhomes built with Visionary Homes. I asked about utilities in the right-of-way and whether the site had been considered for green space.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2024December3.pdf",
-      "published": false,
+      "published": true,
       "review_note": "Matches the River Crossing item on your Record page."
     },
     {
@@ -911,7 +911,7 @@
       "outcome": "Passed unanimously",
       "stance": "I made the motion. The experts I talked with said a \"peaker\" plant, which runs only when demand is highest, matters most for Logan, and long-term baseload matters less. I felt the climate, environmental and health risks could be mitigated.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2024December3.pdf",
-      "published": false,
+      "published": true,
       "review_note": "This is the Millard County peaker project with UAMPS. Wording on risks is close to the minutes."
     },
     {
@@ -923,7 +923,7 @@
       "outcome": "Motion to deny failed 2–3; continued to Jan. 7",
       "stance": "I seconded a motion to deny the 20-year Power County baseload contract. I had reservations and said the city could do better with conservation. The denial failed 2–3, and the council continued the item so our renewable energy board could weigh in.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2024December3.pdf",
-      "published": false,
+      "published": true,
       "review_note": "The minutes print this tally as \"(3-2)\"; the roll call shows 2 for denial, 3 against."
     },
     {
@@ -935,7 +935,7 @@
       "outcome": "Passed unanimously",
       "stance": "I made the motion, even though staff had recommended denial. I asked whether the deed restriction would stay in effect if the city later downzoned the property, and whether the developer's timeline was realistic.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2024December3.pdf",
-      "published": false,
+      "published": true,
       "review_note": "Check this one. A nearby parcel (1354 North 220 West) was downzoned back to MR-12 in March 2026."
     },
     {
@@ -947,7 +947,7 @@
       "outcome": "Passed unanimously",
       "stance": "I voted yes to bring about 58 acres on the east side of 1000 West, near 2200 North, into the city.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2024December3.pdf",
-      "published": false,
+      "published": true,
       "review_note": "No comments from you recorded."
     },
     {
@@ -959,7 +959,7 @@
       "outcome": "Passed unanimously",
       "stance": "I made the motion to update the residency rules for police officers and firefighters. Staff explained that take-home vehicles with lights and sirens let officers respond quickly from home, and that the rules affect recruiting and keeping staff.",
       "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2024December3.pdf",
-      "published": false,
+      "published": true,
       "review_note": "The minutes don't spell out exactly what changed in the rules. Confirm the wording."
     }
   ]
