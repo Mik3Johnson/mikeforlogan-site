@@ -41,6 +41,45 @@ content:
         list: true
         hidden: true
 
+  - name: votes
+    label: Recent Votes
+    type: file
+    path: src/votes.json
+    format: json
+    fields:
+      - name: intro
+        label: Intro paragraph (your council email is added after it)
+        type: text
+      - name: show
+        label: How many entries to show
+        type: number
+      - name: items
+        label: Votes
+        type: object
+        list: true
+        description: Claude adds new entries as drafts each month. Edit the wording, turn on Published, then Save. Only the newest published entries show (see the number above).
+        fields:
+          - { name: published, label: Published (show on the website), type: boolean }
+          - { name: review_note, label: "Note from Claude (never shown on the site)", type: text }
+          - { name: date, label: Meeting date, type: date, required: true }
+          - name: topic
+            label: Topic
+            type: select
+            required: true
+            options:
+              values: [Housing, Budgets, Transparency, Transportation, Community]
+          - { name: ref, label: "Item number (e.g. Ordinance 26-19)", type: string }
+          - { name: title, label: Headline, type: string, required: true }
+          - name: vote
+            label: My vote
+            type: select
+            required: true
+            options:
+              values: ["Yes", "No", Abstain, Not present, Discussion only, Comment]
+          - { name: outcome, label: "Result (e.g. Passed 5–0)", type: string, required: true }
+          - { name: stance, label: How I voted and why (2–4 sentences), type: text, required: true }
+          - { name: source, label: Minutes link, type: string }
+
   - name: priorities
     label: Priorities
     type: file

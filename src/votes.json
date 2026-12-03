@@ -1,0 +1,78 @@
+{
+  "intro": "Each month I add the main items the Logan City Council voted on or discussed, how I voted, and why. If you have questions or concerns, please reach out anytime:",
+  "show": 10,
+  "items": [
+    {
+      "date": "2026-11-03",
+      "topic": "Housing",
+      "ref": "Ordinance 26-19",
+      "title": "Closed a loophole that let apartment buildings skip the commercial ground floor",
+      "vote": "Yes",
+      "outcome": "Passed 5–0",
+      "stance": "I voted yes. A developer could call ground-floor units month-to-month \"motel\" rooms and build apartments above them. That got around both the density limits and the rule that commercial zones keep a commercial ground floor. The council agreed to close the gap while the bigger commercial zoning update moves forward.",
+      "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2026November03.pdf",
+      "published": false,
+      "review_note": "The minutes credit this reasoning to the council as a whole, not to you by name. Add your own reason if you want."
+    },
+    {
+      "date": "2026-11-03",
+      "topic": "Housing",
+      "ref": "Ordinance 26-20",
+      "title": "Began reviewing Logan's residential zoning update",
+      "vote": "Discussion only",
+      "outcome": "Workshop, no vote yet",
+      "stance": "The update adds a small-lot zone for starter homes on 4,000-square-foot lots and a high-density option for places like the 400 North corridor. The council sent one piece back to the Planning Commission: whether duplexes should be allowed on larger lots in established neighborhoods. It returns in about 6–8 weeks.",
+      "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2026November03.pdf",
+      "published": false,
+      "review_note": "No stance from you is recorded. Add your view on starter lots and duplex infill, or publish it as a status update."
+    },
+    {
+      "date": "2026-10-20",
+      "topic": "Budgets",
+      "ref": "Resolution 26-37",
+      "title": "Approved buying the current Public Works building, plus solar for the new campus",
+      "vote": "Yes",
+      "outcome": "Passed 4–0",
+      "stance": "I voted yes. The Electric Fund pays $10 million for the existing Public Works building. That is below the preliminary appraisal gap of about $11 million, which protects electric ratepayers. Another $750,000 adds solar panels to the new Public Works campus.",
+      "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2026October20.pdf",
+      "published": false,
+      "review_note": "The ratepayer framing comes from the Finance Director's presentation, not your comments. Check that it matches your view."
+    },
+    {
+      "date": "2026-10-20",
+      "topic": "Community",
+      "ref": "Ordinance 26-18",
+      "title": "Updated Logan's wildfire building code to meet new state law",
+      "vote": "Yes",
+      "outcome": "Passed 3–0",
+      "stance": "A 2026 state law (HB 41) required cities to adopt the 2024 Wildland-Urban Interface Code and the state's wildfire risk map. New construction in mapped higher-risk areas follows added fire-safety standards.",
+      "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2026October20.pdf",
+      "published": false,
+      "review_note": "Required by state law. You could leave it off, or keep it to show the full record."
+    },
+    {
+      "date": "2026-10-20",
+      "topic": "Transparency",
+      "ref": "Canyon Road project",
+      "title": "Explained what the city can and can't promise Canyon Road property owners",
+      "vote": "Comment",
+      "outcome": "Public comment, no vote",
+      "stance": "Residents asked whether the city's plan to give back 33 feet of unused right-of-way is guaranteed. I explained that today's council can't bind a future council, so the land can only be returned by a formal council vote. Staff will look at whether that vote can happen before construction ends.",
+      "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2026October20.pdf",
+      "published": false,
+      "review_note": "This is a sensitive issue for those neighbors. Confirm you want it public and that it matches where you stand now."
+    },
+    {
+      "date": "2026-10-06",
+      "topic": "Housing",
+      "ref": "Ordinance 26-17",
+      "title": "Voted against rezoning a west-side commercial parcel for 100 townhomes",
+      "vote": "No",
+      "outcome": "Rezone denied 3–1",
+      "stance": "City staff recommended denial because the new Future Land Use Plan keeps this site near 1200 West 200 South commercial. I talked with neighbors myself. Those across the street wanted housing; those a block or two away wanted commercial, and most just wanted the empty field cleaned up. With the citywide zoning update underway, I wanted to see where it lands before approving a rezone this large.",
+      "source": "https://www.loganutah.gov/departments/admin/council/DRAFT%20Minutes%2026October6.pdf",
+      "published": false,
+      "review_note": "This is a \"no\" on 100 for-sale townhomes, which an opponent could call anti-housing. I'd keep it, with the reasoning in your own words."
+    }
+  ]
+}

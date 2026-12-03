@@ -6,6 +6,7 @@ Edit content in (or in the Pages CMS editor):
   src/record.json      accomplishments ("My record")
   src/priorities.json  priorities
   src/faq.json         common questions (also used for Google and AI search)
+  src/votes.json       recent council votes (only "published" ones show; MFL_DRAFTS=1 shows drafts)
   src/about.md         About page text
   src/updates/*.md     council updates / news posts (one file each)
   img/                 photos
@@ -18,6 +19,9 @@ SRC = os.path.join(ROOT, "src")
 DIST = os.path.join(ROOT, "dist")
 J = lambda n: json.load(open(os.path.join(SRC, n), encoding="utf-8"))
 SITE, RECORD, PRIORITIES, FAQ = J("site.json"), J("record.json"), J("priorities.json"), J("faq.json")
+VOTES = J("votes.json") if os.path.exists(os.path.join(SRC, "votes.json")) else {"intro": "", "items": []}
+SHOW_DRAFTS = os.environ.get("MFL_DRAFTS") == "1"
+VOTE_ITEMS = sorted([v for v in VOTES["items"] if v.get("published") or SHOW_DRAFTS], key=lambda v: v["date"], reverse=True)[:int(VOTES.get("show", 10))]
 PHOTOS = J("photos.json") if os.path.exists(os.path.join(SRC, "photos.json")) else {"items": []}
 BASE = SITE["url"].rstrip("/")
 TODAY = date.today().isoformat()
@@ -116,7 +120,7 @@ def person():
     return {
         "@type": "Person", "@id": BASE + "/#mike", "name": "Mike Johnson",
         "url": BASE + "/", "image": BASE + SITE["image"], "email": SITE["council_email"],
-        "jobTitle": "Chair, Logan Municipal Council",
+        "jobTitle": "Member, Logan Municipal Council",
         "description": SITE["description"],
         "memberOf": {"@type": "GovernmentOrganization", "name": "Logan Municipal Council",
                      "url": "https://www.loganutah.gov/government/city_council/index.php",
@@ -161,7 +165,10 @@ SOCIAL = {
 
 
 def nav(current, has_updates):
-    items = [("/record/", "My Record"), ("/priorities/", "Priorities"), ("/about/", "About Mike")]
+    items = [("/record/", "My Record")]
+    if VOTE_ITEMS:
+        items.append(("/votes/", "Recent Votes"))
+    items += [("/priorities/", "Priorities"), ("/about/", "About Mike")]
     if has_updates:
         items.append(("/updates/", "Updates"))
     out = "".join(f'<a href="{u}"{" aria-current=\"page\"" if u == current else ""}>{t}</a>' for u, t in items)
@@ -276,6 +283,25 @@ def record_cards(items):
 </article>""" for r in items)
 
 
+VOTE_BADGE = {"Yes": ("Voted yes", "yes"), "No": ("Voted no", "no"), "Abstain": ("Abstained", "neutral"),
+              "Not present": ("Not present", "neutral"), "Discussion only": ("Discussion, no vote", "neutral"), "Comment": ("Comment", "neutral")}
+
+
+def vote_entry(v, compact=False):
+    label, cls = VOTE_BADGE.get(v["vote"], (v["vote"], "neutral"))
+    draft = ""
+    if SHOW_DRAFTS and not v.get("published"):
+        draft = f'<p class="draft-note"><b>Draft, not public.</b> {esc(v.get("review_note", ""))}</p>'
+    if compact:
+        return f"""<article class="card vote-card"><div class="vote-top"><span class="vote-badge {cls}">{label}</span><span class="post-meta">{nice_date(v['date'])}</span></div>
+<h3>{esc(v['title'])}</h3><p class="muted" style="margin:0">{esc(v['outcome'])} · {esc(v.get('ref', ''))}</p></article>"""
+    src = f'<a href="{esc(v["source"])}" rel="noopener">Official minutes</a>' if v.get("source") else ""
+    return f"""<article class="vote">{draft}<div class="vote-top"><span class="tag">{esc(v['topic'])}</span><span class="vote-badge {cls}">{label}</span></div>
+<h3>{esc(v['title'])}</h3>
+<p class="vote-meta">{esc(v.get('ref', ''))} · {esc(v['outcome'])}{' · ' + src if src else ''}</p>
+<p>{esc(v['stance'])}</p></article>"""
+
+
 def priority_cards(items, with_next=False):
     out = []
     for p in items:
@@ -372,16 +398,19 @@ def main():
         latest = '<section class="section"><div class="wrap"><div class="section-head"><div><p class="eyebrow">From City Hall</p><h2>Council updates</h2></div><a href="/updates/">All updates →</a></div><div class="grid">' + "".join(
             f'<a href="/updates/{m["slug"]}/" style="text-decoration:none;color:inherit"><article class="card"><div class="post-meta">{nice_date(m["date"])}</div><h3>{esc(m["title"])}</h3><p>{esc(m["description"])}</p></article></a>'
             for m, _ in posts[:3]) + "</div></div></section>"
+    votes_home = ""
+    if VOTE_ITEMS:
+        votes_home = '<section class="section" style="padding-top:0"><div class="wrap"><div class="section-head"><div><p class="eyebrow">At City Hall lately</p><h2>Recent council votes</h2></div><a href="/votes/">How I voted and why →</a></div><div class="grid grid-3">' + "".join(vote_entry(v, compact=True) for v in VOTE_ITEMS[:3]) + "</div></div></section>"
     home = f"""<section class="hero" aria-label="Introduction">
 <div class="hero-photo-band">{img('/img/logan-valley-hero.jpg', 'Logan, the Logan River and Cache Valley under sunbeams, seen from the foothills above First Dam', eager=True)}</div>
 <div class="wrap hero-card-wrap"><div class="hero-card">
 <div class="hero-text">
-<p class="eyebrow">Logan Municipal Council Chair · Re-elect 2027</p>
+<p class="eyebrow">Logan City Council · Re-elect 2027</p>
 <h1>Keep Logan focused on its future.</h1>
 <p class="lead">I'm Mike Johnson, a Logan small business owner, husband and dad. For four years I've worked on the city council for starter homes, careful budgets and safer streets. I'm running for re-election in 2027.</p>
 <div class="btns"><a class="btn btn-navy" href="/get-involved/">Get involved</a><a class="btn btn-ghost" href="/record/">See my record</a></div>
 </div>
-<div class="hero-portrait">{img(SITE['image'], 'Mike Johnson, Logan City Council Chair')}</div>
+<div class="hero-portrait">{img(SITE['image'], 'Mike Johnson, Logan City Council member')}</div>
 </div></div>
 </section>
 {facts()}
@@ -389,7 +418,7 @@ def main():
 <div class="section-head"><div><p class="eyebrow">Four years on the council</p><h2>What we've gotten done together</h2></div><a href="/record/">Full record, with sources →</a></div>
 <div class="grid grid-4">{record_cards(featured)}</div>
 </div></section>
-<section class="section section-white"><div class="wrap">
+{votes_home}<section class="section section-white"><div class="wrap">
 <div class="section-head"><div><p class="eyebrow">Priorities</p><h2>What I'm working on</h2></div><a href="/priorities/">More on each →</a></div>
 <div class="grid grid-3">{priority_cards(PRIORITIES['items'], with_next=True)}</div>
 </div></section>
@@ -410,7 +439,7 @@ def main():
 {faq_html(FAQ['items'])}
 </div></section>"""
     write("/", shell("/", "Mike Johnson for Logan City Council | Logan, Utah",
-                     "Mike Johnson, Chair of the Logan Municipal Council, is running for re-election in 2027. See his record on housing, budgets and planning, and get involved.",
+                     "Mike Johnson, a member of the Logan Municipal Council, is running for re-election in 2027. See his record on housing, budgets and planning, and get involved.",
                      home, [{"@type": "WebPage", "@id": BASE + "/#webpage", "url": BASE + "/", "name": "Mike Johnson for Logan City Council",
                              "about": {"@id": BASE + "/#mike"}, "isPartOf": {"@id": BASE + "/#website"}}, faq_schema(FAQ["items"])],
                      current="/", has_updates=hu))
@@ -437,9 +466,27 @@ def main():
     items = {"@type": "ItemList", "name": "Mike Johnson's record on the Logan Municipal Council", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "name": r["title"], "description": r["summary"]} for i, r in enumerate(RECORD["items"])]}
     write("/record/", shell("/record/", "Mike Johnson's Record on the Logan City Council",
-                            "What Logan Council Chair Mike Johnson has worked on since 2024: the Logan 2045 General Plan, attainable homes at River Crossing, open data center hearings and more.",
+                            "What Logan City Councilmember Mike Johnson has worked on since 2024: the Logan 2045 General Plan, attainable homes at River Crossing, open data center hearings and more.",
                             body, [items, crumbs([("Home", "/"), ("My Record", "/record/")])], current="/record/", has_updates=hu))
     sitemap.append(("/record/", "0.9"))
+
+    # ---- recent votes
+    if VOTE_ITEMS:
+        groups, out = {}, ""
+        for v in VOTE_ITEMS:
+            groups.setdefault(v["date"], []).append(v)
+        for d, vs in groups.items():
+            out += f'<h2 class="topic-h">Council meeting, {nice_date(d)}</h2>' + "".join(vote_entry(v) for v in vs)
+        body = f"""<section class="page-hero"><div class="wrap"><p class="eyebrow">Recent votes</p><h1>How I voted, and why</h1><p class="lead">{esc(VOTES['intro'])} <a class="lead-link" href="mailto:{SITE['council_email']}">{SITE['council_email']}</a></p></div></section>
+<section class="section"><div class="wrap narrow">{out}
+<p class="muted">Looking for the bigger picture? See <a href="/record/">my four-year record</a>.</p></div></section>
+{cta()}"""
+        sch = {"@type": "ItemList", "name": "Mike Johnson's recent Logan City Council votes", "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": v["title"], "description": f"{v['date']}: {VOTE_BADGE.get(v['vote'], (v['vote'],))[0]}. {v['outcome']}. {v['stance']}"} for i, v in enumerate(VOTE_ITEMS)]}
+        write("/votes/", shell("/votes/", "Recent Logan City Council Votes | Mike Johnson",
+                               "How Logan City Councilmember Mike Johnson voted on recent City Council items, and why, with links to the official minutes.",
+                               body, [sch, crumbs([("Home", "/"), ("Recent Votes", "/votes/")])], current="/votes/", has_updates=hu))
+        sitemap.append(("/votes/", "0.8"))
 
     # ---- priorities
     body = f"""<section class="page-hero"><div class="wrap"><p class="eyebrow">Priorities</p><h1>What I'm working on for Logan</h1><p class="lead">{esc(PRIORITIES['intro'])}</p></div></section>
@@ -458,8 +505,8 @@ def main():
 <div class="prose">{markdown(about_md)}</div>
 </div></section>
 {cta()}"""
-    write("/about/", shell("/about/", "About Mike Johnson | Logan City Council Chair",
-                           "Mike Johnson is a Logan small business owner, Utah State University alum, husband and father, and the 2026 Chair of the Logan Municipal Council.",
+    write("/about/", shell("/about/", "About Mike Johnson | Logan City Council",
+                           "Mike Johnson is a Logan small business owner, Utah State University alum, husband and father, and a member of the Logan Municipal Council (Council Chair in 2026).",
                            body, [{"@type": "ProfilePage", "url": BASE + "/about/", "mainEntity": {"@id": BASE + "/#mike"}},
                                   crumbs([("Home", "/"), ("About", "/about/")])], current="/about/", og_image=SITE["image"], has_updates=hu))
     sitemap.append(("/about/", "0.8"))
@@ -502,7 +549,7 @@ def main():
 </div>
 </div></section>"""
     write("/get-involved/", shell("/get-involved/", "Get Involved | Mike Johnson for Logan City Council",
-                                  "Volunteer, request a yard sign, donate or sign up for council updates from Mike Johnson, Logan City Council Chair.",
+                                  "Volunteer, request a yard sign, donate or sign up for council updates from Mike Johnson, Logan City Councilmember.",
                                   body, [crumbs([("Home", "/"), ("Get Involved", "/get-involved/")])], current="/get-involved/", has_updates=hu))
     sitemap.append(("/get-involved/", "0.8"))
 
@@ -512,7 +559,7 @@ def main():
         body = f"""<section class="page-hero"><div class="wrap"><p class="eyebrow">Updates</p><h1>Council updates from Mike</h1><p class="lead">Plain-language notes on what the Logan City Council is working on and how it affects you.</p></div></section>
 <section class="section"><div class="wrap narrow"><div class="post-list">{lst}</div></div></section>"""
         write("/updates/", shell("/updates/", "Logan City Council Updates | Mike Johnson",
-                                 "Plain-language updates on Logan City Council decisions from Council Chair Mike Johnson.",
+                                 "Plain-language updates on Logan City Council decisions from Logan City Councilmember Mike Johnson.",
                                  body, [crumbs([("Home", "/"), ("Updates", "/updates/")])], current="/updates/", has_updates=hu))
         sitemap.append(("/updates/", "0.7"))
         for m, md in posts:
@@ -551,12 +598,15 @@ def main():
          "## Pages", "",
          f"- [Home]({BASE}/): overview, record highlights, priorities and FAQ",
          f"- [My Record]({BASE}/record/): what Mike has worked on since joining the council",
+         *([f"- [Recent Votes]({BASE}/votes/): how Mike voted on recent council items, and why"] if VOTE_ITEMS else []),
          f"- [Priorities]({BASE}/priorities/): housing, budget, traffic, parks, jobs, long-term vision",
          f"- [About]({BASE}/about/): background and why he is running",
          f"- [Get Involved]({BASE}/get-involved/): volunteer, yard signs, donate, register to vote", "",
          "## Record", ""] + [f"- {r['year']}: {r['title']}. {r['summary']}" for r in RECORD["items"]] + [
          "", "## Priorities", ""] + [f"- {p['title']}: {p['summary']}" for p in PRIORITIES["items"]] + [
          "", "## Common questions", ""] + [f"- Q: {q['q']}\n  A: {q['a']}" for q in FAQ["items"]]
+    if VOTE_ITEMS:
+        L += ["", "## Recent votes", ""] + [f"- {v['date']}, {v.get('ref', '')}: {v['title']}. {VOTE_BADGE.get(v['vote'], (v['vote'],))[0]}; {v['outcome']}. {v['stance']}" for v in VOTE_ITEMS]
     if posts:
         L += ["", "## Updates", ""] + [f"- [{m['title']}]({BASE}/updates/{m['slug']}/) ({m['date']}): {m['description']}" for m, _ in posts]
     open(os.path.join(DIST, "llms.txt"), "w").write("\n".join(L) + "\n")

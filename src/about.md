@@ -6,7 +6,7 @@ When I'm not working, you'll find me running, backpacking, rock climbing or skii
 
 ## On the council
 
-Logan voters elected me to the Municipal Council in 2023. My colleagues chose me as Vice Chair in 2025 and Chair in 2026. As Chair I run our meetings and make sure residents get a real chance to be heard.
+Logan voters elected me to the Municipal Council in 2023. My colleagues chose me as Vice Chair in 2025 and Chair in 2026. As Chair in 2026, I ran our meetings and made sure residents got a real chance to be heard.
 
 I read every agenda packet before each meeting, and I try to answer every email I get. If something in Logan matters to you, I want to hear about it.
 
