@@ -21,7 +21,8 @@ J = lambda n: json.load(open(os.path.join(SRC, n), encoding="utf-8"))
 SITE, RECORD, PRIORITIES, FAQ = J("site.json"), J("record.json"), J("priorities.json"), J("faq.json")
 VOTES = J("votes.json") if os.path.exists(os.path.join(SRC, "votes.json")) else {"intro": "", "items": []}
 SHOW_DRAFTS = os.environ.get("MFL_DRAFTS") == "1"
-VOTE_ITEMS = sorted([v for v in VOTES["items"] if v.get("published") or SHOW_DRAFTS], key=lambda v: v["date"], reverse=True)[:int(VOTES.get("show", 10))]
+VOTE_ALL = sorted([v for v in VOTES["items"] if v.get("published") or SHOW_DRAFTS], key=lambda v: v["date"], reverse=True)
+VOTE_ITEMS = VOTE_ALL[:int(VOTES.get("show") or 10)]
 PHOTOS = J("photos.json") if os.path.exists(os.path.join(SRC, "photos.json")) else {"items": []}
 BASE = SITE["url"].rstrip("/")
 TODAY = date.today().isoformat()
@@ -472,11 +473,14 @@ def main():
 
     # ---- recent votes
     if VOTE_ITEMS:
-        groups, out = {}, ""
-        for v in VOTE_ITEMS:
-            groups.setdefault(v["date"], []).append(v)
-        for d, vs in groups.items():
-            out += f'<h2 class="topic-h">Council meeting, {nice_date(d)}</h2>' + "".join(vote_entry(v) for v in vs)
+        def vote_list(vs_all):
+            groups, out = {}, ""
+            for v in vs_all:
+                groups.setdefault(v["date"], []).append(v)
+            for d, vs in groups.items():
+                out += f'<h2 class="topic-h">Council meeting, {nice_date(d)}</h2>' + "".join(vote_entry(v) for v in vs)
+            return out
+        out = vote_list(VOTE_ITEMS) + '<p class="more-link"><a class="btn btn-ghost" href="/votes/history/">View more voting history →</a></p>'
         body = f"""<section class="page-hero"><div class="wrap"><p class="eyebrow">Recent votes</p><h1>How I voted, and why</h1><p class="lead">{esc(VOTES['intro'])} <a class="lead-link" href="mailto:{SITE['council_email']}">{SITE['council_email']}</a></p></div></section>
 <section class="section"><div class="wrap narrow">{out}
 <p class="muted">Looking for the bigger picture? See <a href="/record/">my four-year record</a>.</p></div></section>
@@ -487,6 +491,14 @@ def main():
                                "How Logan City Councilmember Mike Johnson voted on recent City Council items, and why, with links to the official minutes.",
                                body, [sch, crumbs([("Home", "/"), ("Recent Votes", "/votes/")])], current="/votes/", has_updates=hu))
         sitemap.append(("/votes/", "0.8"))
+        body = f"""<section class="page-hero"><div class="wrap"><p class="eyebrow">Voting history</p><h1>Every vote I've posted</h1><p class="lead">All of my council votes and comments posted on this site, newest first, each with a link to the official minutes. Questions? <a class="lead-link" href="mailto:{SITE['council_email']}">{SITE['council_email']}</a></p></div></section>
+<section class="section"><div class="wrap narrow"><p><a href="/votes/">← Back to recent votes</a></p>{vote_list(VOTE_ALL)}
+<p class="muted">For the bigger picture, see <a href="/record/">my four-year record</a>.</p></div></section>
+{cta()}"""
+        write("/votes/history/", shell("/votes/history/", "Voting History | Mike Johnson, Logan City Council",
+                                       "Every Logan City Council vote and comment Mike Johnson has posted, with links to the official minutes.",
+                                       body, [crumbs([("Home", "/"), ("Recent Votes", "/votes/"), ("Voting History", "/votes/history/")])], current="/votes/", has_updates=hu))
+        sitemap.append(("/votes/history/", "0.6"))
 
     # ---- priorities
     body = f"""<section class="page-hero"><div class="wrap"><p class="eyebrow">Priorities</p><h1>What I'm working on for Logan</h1><p class="lead">{esc(PRIORITIES['intro'])}</p></div></section>

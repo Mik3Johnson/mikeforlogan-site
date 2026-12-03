@@ -228,3 +228,4 @@ legend { font-weight: 600; font-size: 16px; margin-bottom: 8px; }
 .draft-note { background: #FFF4D6; border: 1px dashed #C99A1E; border-radius: 8px; padding: 10px 14px; font-size: 16px; }
 .page-hero .lead-link { color: #fff; font-weight: 700; }
 .page-hero .lead-link:hover { color: #fff; text-decoration-thickness: 2px; }
+.more-link { text-align: center; margin: 8px 0 28px; }
