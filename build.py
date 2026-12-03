@@ -297,7 +297,7 @@ def vote_entry(v, compact=False):
         return f"""<article class="card vote-card"><div class="vote-top"><span class="vote-badge {cls}">{label}</span><span class="post-meta">{nice_date(v['date'])}</span></div>
 <h3>{esc(v['title'])}</h3><p class="muted" style="margin:0">{esc(v['outcome'])} · {esc(v.get('ref', ''))}</p></article>"""
     src = f'<a href="{esc(v["source"])}" rel="noopener">Official minutes</a>' if v.get("source") else ""
-    return f"""<article class="vote">{draft}<div class="vote-top"><span class="tag">{esc(v['topic'])}</span><span class="vote-badge {cls}">{label}</span></div>
+    return f"""<article class="vote" data-topic="{esc(v['topic'])}">{draft}<div class="vote-top"><span class="tag">{esc(v['topic'])}</span><span class="vote-badge {cls}">{label}</span></div>
 <h3>{esc(v['title'])}</h3>
 <p class="vote-meta">{esc(v.get('ref', ''))} · {esc(v['outcome'])}{' · ' + src if src else ''}</p>
 <p>{esc(v['stance'])}</p></article>"""
@@ -477,8 +477,12 @@ def main():
             groups, out = {}, ""
             for v in vs_all:
                 groups.setdefault(v["date"], []).append(v)
+            yr = None
             for d, vs in groups.items():
-                out += f'<h2 class="topic-h">Council meeting, {nice_date(d)}</h2>' + "".join(vote_entry(v) for v in vs)
+                if d[:4] != yr:
+                    yr = d[:4]
+                    out += f'<p class="year-mark" id="y{yr}">{yr}</p>'
+                out += f'<div class="meeting"><h2 class="topic-h">Council meeting, {nice_date(d)}</h2>' + "".join(vote_entry(v) for v in vs) + "</div>"
             return out
         out = vote_list(VOTE_ITEMS) + '<p class="more-link"><a class="btn btn-ghost" href="/votes/history/">View more voting history →</a></p>'
         body = f"""<section class="page-hero"><div class="wrap"><p class="eyebrow">Recent votes</p><h1>How I voted, and why</h1><p class="lead">{esc(VOTES['intro'])} <a class="lead-link" href="mailto:{SITE['council_email']}">{SITE['council_email']}</a></p></div></section>
@@ -492,7 +496,10 @@ def main():
                                body, [sch, crumbs([("Home", "/"), ("Recent Votes", "/votes/")])], current="/votes/", has_updates=hu))
         sitemap.append(("/votes/", "0.8"))
         body = f"""<section class="page-hero"><div class="wrap"><p class="eyebrow">Voting history</p><h1>Every vote I've posted</h1><p class="lead">All of my council votes and comments posted on this site, newest first, each with a link to the official minutes. Questions? <a class="lead-link" href="mailto:{SITE['council_email']}">{SITE['council_email']}</a></p></div></section>
-<section class="section"><div class="wrap narrow"><p><a href="/votes/">← Back to recent votes</a></p>{vote_list(VOTE_ALL)}
+<section class="section"><div class="wrap narrow"><p><a href="/votes/">← Back to recent votes</a></p>
+<div class="vote-filter" role="group" aria-label="Filter by topic"><span>Show:</span> {"".join(f'<button type="button" data-filter="{t}" aria-pressed="{str(t == "All").lower()}">{t}</button>' for t in ["All"] + [t for t in (RECORD.get("topics") or []) if any(v["topic"] == t for v in VOTE_ALL)])}</div>
+<p class="jump">{" · ".join(f'<a href="#y{y}">{y}</a>' for y in sorted({v["date"][:4] for v in VOTE_ALL}, reverse=True))}</p>
+{vote_list(VOTE_ALL)}
 <p class="muted">For the bigger picture, see <a href="/record/">my four-year record</a>.</p></div></section>
 {cta()}"""
         write("/votes/history/", shell("/votes/history/", "Voting History | Mike Johnson, Logan City Council",

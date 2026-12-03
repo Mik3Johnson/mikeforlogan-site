@@ -35,3 +35,21 @@
     });
   });
 })();
+
+// Voting history: filter by topic
+(function () {
+  var btns = document.querySelectorAll('.vote-filter button');
+  if (!btns.length) return;
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = b.getAttribute('data-filter');
+      btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      document.querySelectorAll('.vote[data-topic]').forEach(function (v) {
+        v.hidden = t !== 'All' && v.getAttribute('data-topic') !== t;
+      });
+      document.querySelectorAll('.meeting').forEach(function (m) {
+        m.hidden = !m.querySelector('.vote:not([hidden])');
+      });
+    });
+  });
+})();
