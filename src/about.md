@@ -10,6 +10,8 @@ Logan voters elected me to the Municipal Council in 2023. My colleagues chose me
 
 I read every agenda packet before each meeting, and I try to answer every email I get. If something in Logan matters to you, I want to hear about it.
 
+<!-- campaign: everything below this line only shows when campaign mode is on -->
+
 ## Why I'm running again
 
 We've made real progress on housing and long-term planning, and there is more to do. I want to keep Logan a place where my kids, and yours, can afford to stay.

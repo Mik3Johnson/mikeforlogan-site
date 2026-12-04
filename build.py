@@ -25,6 +25,12 @@ VOTE_ALL = sorted([v for v in VOTES["items"] if v.get("published") or SHOW_DRAFT
 VOTE_ITEMS = VOTE_ALL[:int(VOTES.get("show") or 10)]
 PHOTOS = J("photos.json") if os.path.exists(os.path.join(SRC, "photos.json")) else {"items": []}
 BASE = SITE["url"].rstrip("/")
+# Campaign mode: turn on in Pages CMS (Campaign info) when Mike files to run.
+CM = bool(SITE.get("campaign_mode"))
+STATUS = SITE["status_line"] if CM else SITE.get("status_line_off", SITE["status_line"])
+DESC = SITE["description"] if CM else SITE.get("description_off", SITE["description"])
+FAQ_ITEMS = [dict(q, a=q["a"] if CM else (q.get("a_off") or q["a"])) for q in FAQ["items"] if CM or not q.get("campaign_only")]
+GI_LABEL = "Get Involved" if CM else "Stay in Touch"
 TODAY = date.today().isoformat()
 YEAR = date.today().year
 
@@ -122,7 +128,7 @@ def person():
         "@type": "Person", "@id": BASE + "/#mike", "name": "Mike Johnson",
         "url": BASE + "/", "image": BASE + SITE["image"], "email": SITE["council_email"],
         "jobTitle": "Member, Logan Municipal Council",
-        "description": SITE["description"],
+        "description": DESC,
         "memberOf": {"@type": "GovernmentOrganization", "name": "Logan Municipal Council",
                      "url": "https://www.loganutah.gov/government/city_council/index.php",
                      "parentOrganization": {"@type": "GovernmentOrganization", "name": "City of Logan, Utah"}},
@@ -173,8 +179,9 @@ def nav(current, has_updates):
     if has_updates:
         items.append(("/updates/", "Updates"))
     out = "".join(f'<a href="{u}"{" aria-current=\"page\"" if u == current else ""}>{t}</a>' for u, t in items)
-    out += f'<a href="/get-involved/"{" aria-current=\"page\"" if current == "/get-involved/" else ""}>Get Involved</a>'
-    out += f'<a class="btn btn-gold" href="{SITE['venmo']}" target="_blank" rel="noopener">Donate</a>'
+    out += f'<a href="/get-involved/"{" aria-current=\"page\"" if current == "/get-involved/" else ""}>{GI_LABEL}</a>'
+    if CM:
+        out += f'<a class="btn btn-gold" href="{SITE['venmo']}" target="_blank" rel="noopener">Donate</a>'
     return out
 
 
@@ -196,15 +203,15 @@ def footer():
 <div class="foot-grid">
 <div>
 <h2>Mike Johnson for Logan</h2>
-<p>{esc(SITE['status_line'])}.</p>
+<p>{esc(STATUS)}.</p>
 <div class="social">{soc}</div>
 </div>
 <div>
-<h2>Campaign</h2>
+<h2>{"Campaign" if CM else "Contact"}</h2>
 <ul>
 <li><a href="mailto:{SITE['email']}">{SITE['email']}</a></li>
 <li><a href="tel:{SITE['phone'].replace('-', '')}">{SITE['phone']}</a></li>
-<li><a href="/get-involved/">Volunteer or get a yard sign</a></li>
+<li><a href="/get-involved/">{"Volunteer or get a yard sign" if CM else "Get council updates by email"}</a></li>
 <li><a href="{SITE['register']}" rel="noopener">Register to vote</a></li>
 </ul>
 </div>
@@ -218,7 +225,7 @@ def footer():
 </div>
 </div>
 <p class="paid-for">{esc(SITE['paid_for'])}</p>
-<p class="legal">© {YEAR} Mike Johnson for Logan City Council. Campaign site; not an official City of Logan website.</p>
+<p class="legal">© {YEAR} {"Mike Johnson for Logan City Council. Campaign site; not" if CM else "Mike Johnson. Not"} an official City of Logan website.</p>
 </div>
 </footer>"""
 
@@ -316,15 +323,27 @@ def faq_html(items):
 
 
 def facts():
-    return """<section class="facts wrap" aria-label="Quick facts"><ul>
+    last = "<li><strong>2027</strong><span>Running for re-election</span></li>" if CM else f"<li><strong>{len(VOTE_ALL)}</strong><span>Council votes posted, with sources</span></li>"
+    return f"""<section class="facts wrap" aria-label="Quick facts"><ul>
 <li><strong>2023</strong><span>Elected to Logan City Council</span></li>
 <li><strong>2025</strong><span>Council Vice Chair</span></li>
 <li><strong>2026</strong><span>Council Chair</span></li>
-<li><strong>2027</strong><span>Running for re-election</span></li>
+{last}
 </ul></section>"""
 
 
 def cta(heading="Help keep Logan moving forward"):
+    if not CM:
+        return f"""<section class="involved wrap" aria-label="Stay in touch"><div class="involved-box">
+<h2>Stay connected to what's happening in Logan</h2>
+<p>The best city decisions happen when residents weigh in. Here are the easiest ways to stay in the loop.</p>
+<div class="involved-grid">
+<a href="/get-involved/#news"><strong>Council updates</strong><span>A short email every couple of months on what the council is working on.</span><span class="go">Sign up →</span></a>
+<a href="/votes/"><strong>How I voted</strong><span>Recent council votes and my reasons, with links to the official minutes.</span><span class="go">See votes →</span></a>
+<a class="donate" href="/get-involved/#meetings"><strong>Speak up at a meeting</strong><span>Council meets the 1st and 3rd Tuesdays at 5:30 p.m. at City Hall.</span><span class="go">How to comment →</span></a>
+<a href="mailto:{SITE['council_email']}"><strong>Ask a question</strong><span>Email me about anything happening in the city. I answer every one.</span><span class="go">Email Mike →</span></a>
+</div>
+</div></section>"""
     return f"""<section class="involved wrap" aria-label="Get involved"><div class="involved-box">
 <h2>{heading}</h2>
 <p>Local races are won by neighbors talking to neighbors. Pick one and you've already made a difference.</p>
@@ -406,10 +425,10 @@ def main():
 <div class="hero-photo-band">{img('/img/logan-valley-hero.jpg', 'Logan, the Logan River and Cache Valley under sunbeams, seen from the foothills above First Dam', eager=True)}</div>
 <div class="wrap hero-card-wrap"><div class="hero-card">
 <div class="hero-text">
-<p class="eyebrow">Logan City Council · Re-elect 2027</p>
+<p class="eyebrow">{"Logan City Council · Re-elect 2027" if CM else "Logan City Council"}</p>
 <h1>Keep Logan focused on its future.</h1>
-<p class="lead">I'm Mike Johnson, a Logan small business owner, husband and dad. For four years I've worked on the city council for starter homes, careful budgets and safer streets. I'm running for re-election in 2027.</p>
-<div class="btns"><a class="btn btn-navy" href="/get-involved/">Get involved</a><a class="btn btn-ghost" href="/record/">See my record</a></div>
+<p class="lead">I'm Mike Johnson, a Logan small business owner, husband and dad. For four years I've worked on the city council for starter homes, careful budgets and safer streets. {"I'm running for re-election in 2027." if CM else "Here's what I've worked on, how I vote and why."}</p>
+<div class="btns"><a class="btn btn-navy" href="/get-involved/">{"Get involved" if CM else "Stay in touch"}</a><a class="btn btn-ghost" href="/record/">See my record</a></div>
 </div>
 <div class="hero-portrait">{img(SITE['image'], 'Mike Johnson, Logan City Council member')}</div>
 </div></div>
@@ -437,12 +456,13 @@ def main():
 {cta()}
 <section class="section" style="padding-top:0"><div class="wrap narrow">
 <h2>Common questions</h2>
-{faq_html(FAQ['items'])}
+{faq_html(FAQ_ITEMS)}
 </div></section>"""
-    write("/", shell("/", "Mike Johnson for Logan City Council | Logan, Utah",
-                     "Mike Johnson, a member of the Logan Municipal Council, is running for re-election in 2027. See his record on housing, budgets and planning, and get involved.",
+    write("/", shell("/", "Mike Johnson for Logan City Council | Logan, Utah" if CM else "Mike Johnson | Logan City Council | Logan, Utah",
+                     ("Mike Johnson, a member of the Logan Municipal Council, is running for re-election in 2027. See his record on housing, budgets and planning, and get involved." if CM else
+                      "Mike Johnson serves on the Logan Municipal Council. See his record, recent council votes and reasons, and how to weigh in on city decisions."),
                      home, [{"@type": "WebPage", "@id": BASE + "/#webpage", "url": BASE + "/", "name": "Mike Johnson for Logan City Council",
-                             "about": {"@id": BASE + "/#mike"}, "isPartOf": {"@id": BASE + "/#website"}}, faq_schema(FAQ["items"])],
+                             "about": {"@id": BASE + "/#mike"}, "isPartOf": {"@id": BASE + "/#website"}}, faq_schema(FAQ_ITEMS)],
                      current="/", has_updates=hu))
     sitemap.append(("/", "1.0"))
 
@@ -518,6 +538,10 @@ def main():
 
     # ---- about
     about_md = open(os.path.join(SRC, "about.md"), encoding="utf-8").read()
+    if "<!-- campaign" in about_md:
+        before, _, after = about_md.partition("<!-- campaign")
+        after = after.split("-->", 1)[1] if "-->" in after else ""
+        about_md = before + after if CM else before
     body = f"""<section class="page-hero"><div class="wrap"><p class="eyebrow">About Mike</p><h1>Small business owner. Dad. Logan neighbor.</h1></div></section>
 <section class="section"><div class="wrap split" style="align-items:start">
 <div>{img('/img/mike-johnson-family.jpg', 'Mike Johnson with his wife and son among fall leaves in Logan, Utah', cls='portrait')}</div>
@@ -557,7 +581,20 @@ def main():
 <div class="full"><button class="btn btn-navy" type="submit">Sign up</button></div>
 <p class="form-status" role="status" aria-live="polite"></p>
 </form>"""
-    body = f"""<section class="page-hero"><div class="wrap"><p class="eyebrow">Get involved</p><h1>Help re-elect Mike Johnson to the Logan City Council</h1><p class="lead">Put up a yard sign, hand out door hangers, write a letter of support or host a neighborhood meet and greet. Every bit helps.</p></div></section>
+    meetings = f"""<div class="card" id="meetings"><p class="eyebrow">Council meetings</p><h3>Weigh in on city decisions</h3><p>The Logan Municipal Council meets the 1st and 3rd Tuesdays at 5:30 p.m. at City Hall, 290 North 100 West. Anyone can speak on items not on the agenda at the start of each meeting, and at public hearings on agenda items. Meetings stream on the City of Logan YouTube channel.</p><p>Monthly open office hours: first Tuesday at 4:30 p.m. at City Hall. No appointment needed.</p><p><a href="https://www.loganutah.gov/government/city_council/index.php" rel="noopener">Agendas and minutes →</a></p></div>"""
+    contact = f"""<div class="card" id="contact"><p class="eyebrow">Contact</p><h3>Talk to Mike</h3><p>City business: <a href="mailto:{SITE['council_email']}">{SITE['council_email']}</a><br>Other: <a href="mailto:{SITE['email']}">{SITE['email']}</a> · <a href="tel:{SITE['phone'].replace('-', '')}">{SITE['phone']}</a></p></div>"""
+    if not CM:
+        body = f"""<section class="page-hero"><div class="wrap"><p class="eyebrow">Stay in touch</p><h1>Stay connected to Logan City Council</h1><p class="lead">Get council updates by email, find out how to weigh in at a meeting, or send me a question.</p></div></section>
+<section class="section"><div class="wrap involved-layout">
+<div id="news">{news}</div>
+<div class="stack">
+{meetings}
+{contact}
+<div class="card"><p class="eyebrow">Vote</p><h3>Make sure you're registered</h3><p>Check your registration or register at <a href="{SITE['register']}" rel="noopener">vote.utah.gov</a>.</p></div>
+</div>
+</div></section>"""
+    else:
+        body = f"""<section class="page-hero"><div class="wrap"><p class="eyebrow">Get involved</p><h1>Help re-elect Mike Johnson to the Logan City Council</h1><p class="lead">Put up a yard sign, hand out door hangers, write a letter of support or host a neighborhood meet and greet. Every bit helps.</p></div></section>
 <section class="section"><div class="wrap involved-layout">
 {vol}
 <div class="stack">
@@ -567,9 +604,10 @@ def main():
 <div class="card" id="contact"><p class="eyebrow">Contact</p><h3>Talk to Mike</h3><p>Campaign: <a href="mailto:{SITE['email']}">{SITE['email']}</a> · <a href="tel:{SITE['phone'].replace('-', '')}">{SITE['phone']}</a><br>City business: <a href="mailto:{SITE['council_email']}">{SITE['council_email']}</a></p></div>
 </div>
 </div></section>"""
-    write("/get-involved/", shell("/get-involved/", "Get Involved | Mike Johnson for Logan City Council",
-                                  "Volunteer, request a yard sign, donate or sign up for council updates from Mike Johnson, Logan City Councilmember.",
-                                  body, [crumbs([("Home", "/"), ("Get Involved", "/get-involved/")])], current="/get-involved/", has_updates=hu))
+    write("/get-involved/", shell("/get-involved/", "Get Involved | Mike Johnson for Logan City Council" if CM else "Stay in Touch | Mike Johnson, Logan City Council",
+                                  "Volunteer, request a yard sign, donate or sign up for council updates from Mike Johnson, Logan City Councilmember." if CM else
+                                  "Get Logan City Council updates from Mike Johnson, learn how to comment at council meetings, or send a question.",
+                                  body, [crumbs([("Home", "/"), (GI_LABEL, "/get-involved/")])], current="/get-involved/", has_updates=hu))
     sitemap.append(("/get-involved/", "0.8"))
 
     # ---- updates
@@ -607,9 +645,9 @@ def main():
     # ---- sitemap, llms.txt
     sm = "".join(f"<url><loc>{BASE}{u}</loc><lastmod>{TODAY}</lastmod><priority>{p}</priority></url>" for u, p in sitemap)
     open(os.path.join(DIST, "sitemap.xml"), "w").write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>\n')
-    L = [f"# {SITE['name']}", "", f"> {SITE['description']}", "",
+    L = [f"# {SITE['name']}", "", f"> {DESC}", "",
          "- Office: Member of the Logan Municipal Council, Logan, Utah (elected 2023; Vice Chair 2025; Chair 2026)",
-         "- Campaign: running for re-election in 2027",
+         *(["- Campaign: running for re-election in 2027"] if CM else []),
          f"- Campaign contact: {SITE['email']}, {SITE['phone']}",
          f"- City contact: {SITE['council_email']}",
          "- Occupation: owner of Mike Johnson Photo + Video (https://www.mikejohnsonphoto.com), a commercial photo and video company in Logan",
@@ -619,11 +657,11 @@ def main():
          f"- [My Record]({BASE}/record/): what Mike has worked on since joining the council",
          *([f"- [Recent Votes]({BASE}/votes/): how Mike voted on recent council items, and why"] if VOTE_ITEMS else []),
          f"- [Priorities]({BASE}/priorities/): housing, budget, traffic, parks, jobs, long-term vision",
-         f"- [About]({BASE}/about/): background and why he is running",
-         f"- [Get Involved]({BASE}/get-involved/): volunteer, yard signs, donate, register to vote", "",
+         f"- [About]({BASE}/about/): background" + (" and why he is running" if CM else ""),
+         (f"- [Get Involved]({BASE}/get-involved/): volunteer, yard signs, donate, register to vote" if CM else f"- [Stay in Touch]({BASE}/get-involved/): council updates by email, how to comment at meetings, contact"), "",
          "## Record", ""] + [f"- {r['year']}: {r['title']}. {r['summary']}" for r in RECORD["items"]] + [
          "", "## Priorities", ""] + [f"- {p['title']}: {p['summary']}" for p in PRIORITIES["items"]] + [
-         "", "## Common questions", ""] + [f"- Q: {q['q']}\n  A: {q['a']}" for q in FAQ["items"]]
+         "", "## Common questions", ""] + [f"- Q: {q['q']}\n  A: {q['a']}" for q in FAQ_ITEMS]
     if VOTE_ITEMS:
         L += ["", "## Recent votes", ""] + [f"- {v['date']}, {v.get('ref', '')}: {v['title']}. {VOTE_BADGE.get(v['vote'], (v['vote'],))[0]}; {v['outcome']}. {v['stance']}" for v in VOTE_ITEMS]
     if posts:

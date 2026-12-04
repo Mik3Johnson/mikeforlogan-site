@@ -163,7 +163,9 @@ content:
         description: These also feed Google and AI search answers. Keep answers short and factual.
         fields:
           - { name: q, label: Question, type: string, required: true }
-          - { name: a, label: Answer, type: text, required: true }
+          - { name: a, label: Answer (campaign mode), type: text, required: true }
+          - { name: a_off, label: "Answer outside campaign mode (optional; blank = same as above)", type: text }
+          - { name: campaign_only, label: Only show in campaign mode, type: boolean }
 
   - name: campaign
     label: Campaign info
@@ -171,9 +173,12 @@ content:
     path: src/site.json
     format: json
     fields:
+      - { name: campaign_mode, label: "Campaign mode (turn on when you file to run: shows re-election language, Donate button, yard signs and volunteer sign-ups)", type: boolean }
       - { name: name, label: Campaign name, type: string }
-      - { name: status_line, label: Status line (footer), type: string }
-      - { name: description, label: Description for Google and AI search, type: text }
+      - { name: status_line, label: Status line (footer) in campaign mode, type: string }
+      - { name: status_line_off, label: Status line (footer) outside campaign mode, type: string }
+      - { name: description, label: Description for Google and AI search (campaign mode), type: text }
+      - { name: description_off, label: Description for Google and AI search (outside campaign mode), type: text }
       - { name: phone, label: Phone, type: string }
       - { name: phone_e164, label: Phone (international format), type: string }
       - { name: email, label: Campaign email, type: string }

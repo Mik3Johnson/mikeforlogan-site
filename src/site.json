@@ -1,10 +1,13 @@
 {
+  "campaign_mode": false,
   "name": "Mike Johnson for Logan City Council",
   "short_name": "Mike for Logan",
   "url": "https://www.mikeforlogan.com",
   "description": "Mike Johnson is a Logan, Utah small business owner and member of the Logan Municipal Council (Council Chair in 2026), running for re-election in 2027. He focuses on attainable housing, responsible budgets, safe streets and traffic, parks and trails, local jobs, and long-term planning for Logan.",
+  "description_off": "Mike Johnson is a Logan, Utah small business owner and member of the Logan Municipal Council (Council Chair in 2026). He focuses on attainable housing, responsible budgets, safe streets and traffic, parks and trails, local jobs, and long-term planning for Logan.",
   "tagline": "Focused on Logan's future",
   "status_line": "Logan City Council member · Running for re-election in 2027",
+  "status_line_off": "Currently serving on the Logan City Council",
   "phone": "435-764-4241",
   "phone_e164": "+1-435-764-4241",
   "email": "MikeForLogan@gmail.com",
