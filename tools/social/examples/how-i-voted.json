@@ -1,0 +1,30 @@
+{
+ "kind": "votes",
+ "eyebrow": "Logan City Council",
+ "title": "How I voted",
+ "subtitle": "October & November council meetings",
+ "photo": "img/downtown-logan-aerial.jpg",
+ "items": [
+  {
+   "vote": "Yes",
+   "title": "Closed a loophole on apartments in commercial zones",
+   "detail": "Passed 5–0 · Nov. 3"
+  },
+  {
+   "vote": "Yes",
+   "title": "Bought the old Public Works building; new campus solar-ready",
+   "detail": "Passed 4–0 · Oct. 20"
+  },
+  {
+   "vote": "Yes",
+   "title": "Updated the wildfire building code for new state law",
+   "detail": "Passed 3–0 · Oct. 20"
+  },
+  {
+   "vote": "No",
+   "title": "Kept west-side commercial land instead of 100 townhomes",
+   "detail": "Rezone denied 3–1 · Oct. 6"
+  }
+ ],
+ "footer": "Votes, reasons and official minutes: see the link in this post"
+}
