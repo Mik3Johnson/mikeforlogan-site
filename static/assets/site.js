@@ -10,7 +10,7 @@
     });
   }
 
-  // Forms send without leaving the page (Web3Forms)
+  // Forms send without leaving the page (Web3Forms; data-ajax="mailerlite" posts to MailerLite)
   document.querySelectorAll('form[data-ajax]').forEach(function (form) {
     if (!window.fetch) return;
     var status = form.querySelector('.form-status');
@@ -24,6 +24,9 @@
         .then(function (j) {
           if (!j.success) throw new Error(j.message || 'Error');
           form.reset();
+          if (form.getAttribute('data-ajax') === 'mailerlite') {
+            form.querySelectorAll('label, .consent, button[type="submit"]').forEach(function (el) { el.hidden = true; });
+          }
           status.className = 'form-status ok';
           status.textContent = form.getAttribute('data-thanks') || 'Thank you!';
         })

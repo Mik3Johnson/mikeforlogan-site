@@ -373,6 +373,24 @@ def form_open(fid, subject, thanks):
             '<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">')
 
 
+def news_form():
+    """Council-updates signup: posts straight to the MailerLite embedded form (double opt-in)."""
+    action = f'https://assets.mailerlite.com/jsonp/{SITE["mailerlite_account"]}/forms/{SITE["mailerlite_form"]}/subscribe'
+    thanks = "Almost done: check your inbox for a confirmation email and click the button inside to finish signing up."
+    return (f'<form class="panel" id="news-form" data-ajax="mailerlite" data-thanks="{esc(thanks)}" action="{esc(action)}" method="POST">'
+            """
+<h2>Council updates by email</h2>
+<p class="full muted" style="margin:0">A short note every month or two on what's coming up at the council and how I voted.</p>
+<label>Email<input type="email" name="fields[email]" required autocomplete="email"></label>
+<label>First name (optional)<input type="text" name="fields[name]" autocomplete="given-name"></label>
+<input type="hidden" name="ml-submit" value="1">
+<input type="hidden" name="anticsrf" value="true">
+<p class="full consent">Monthly-ish council updates from Mike. Unsubscribe anytime.</p>
+<div class="full"><button class="btn btn-navy" type="submit">Sign up</button></div>
+<p class="form-status" role="status" aria-live="polite"></p>
+</form>""")
+
+
 # ---------------------------------------------------------------- updates
 def load_updates():
     d = os.path.join(SRC, "updates")
@@ -573,14 +591,7 @@ def main():
 <div class="full"><button class="btn btn-navy" type="submit">Count me in</button></div>
 <p class="form-status" role="status" aria-live="polite"></p>
 </form>"""
-    news = form_open("news-form", "Newsletter signup from mikeforlogan.com", "You're on the list. Thanks!") + """
-<h2>Council updates by email</h2>
-<p class="full muted" style="margin:0">A short note every couple of months on what the council is working on. No spam, unsubscribe anytime.</p>
-<label class="full">Email<input type="email" name="email" required autocomplete="email"></label>
-<input type="hidden" name="help[]" value="Email updates">
-<div class="full"><button class="btn btn-navy" type="submit">Sign up</button></div>
-<p class="form-status" role="status" aria-live="polite"></p>
-</form>"""
+    news = news_form()
     meetings = f"""<div class="card" id="meetings"><p class="eyebrow">Council meetings</p><h3>Weigh in on city decisions</h3><p>The Logan Municipal Council meets the 1st and 3rd Tuesdays at 5:30 p.m. at City Hall, 290 North 100 West. Anyone can speak on items not on the agenda at the start of each meeting, and at public hearings on agenda items. Meetings stream on the City of Logan YouTube channel.</p><p>Monthly open office hours: first Tuesday at 4:30 p.m. at City Hall. No appointment needed.</p><p><a href="https://www.loganutah.gov/government/city_council/index.php" rel="noopener">Agendas and minutes →</a></p></div>"""
     contact = f"""<div class="card" id="contact"><p class="eyebrow">Contact</p><h3>Talk to Mike</h3><p>City business: <a href="mailto:{SITE['council_email']}">{SITE['council_email']}</a><br>Other: <a href="mailto:{SITE['email']}">{SITE['email']}</a> · <a href="tel:{SITE['phone'].replace('-', '')}">{SITE['phone']}</a></p></div>"""
     if not CM:

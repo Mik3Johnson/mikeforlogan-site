@@ -156,6 +156,7 @@ legend { font-weight: 600; font-size: 16px; margin-bottom: 8px; }
 .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 18px; }
 .checks label { flex-direction: row; align-items: center; gap: 10px; font-weight: 400; font-size: 17px; }
 .checks input { width: 18px; height: 18px; accent-color: var(--blue); }
+.consent { margin: 0; font-size: 16px; color: var(--muted); }
 .form-status { grid-column: 1 / -1; margin: 0; font-weight: 600; }
 .form-status.ok { color: #1E6B3A; }
 .form-status.err { color: var(--red-text); }
@@ -233,4 +234,4 @@ legend { font-weight: 600; font-size: 16px; margin-bottom: 8px; }
 .vote-filter button { font: inherit; font-size: 15px; font-weight: 700; border: 2px solid var(--blue); background: transparent; color: var(--blue); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
 .vote-filter button[aria-pressed="true"] { background: var(--blue); color: #fff; }
 .year-mark { font-family: var(--head); font-size: 40px; font-weight: 600; color: var(--red-text); margin: 40px 0 0; border-bottom: 3px solid var(--line); }
-.meeting[hidden], .vote[hidden] { display: none; }
+.meeting[hidden], .vote[hidden], form.panel [hidden] { display: none; }
